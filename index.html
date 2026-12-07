@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ডিএমপি, পিওএম-পূর্ব বিভাগ — মোবাইল ডিরেক্টরি (ডেমরা, ঢাকা)</title>
+
+  <!-- External Adsterra Script Tags -->
+  <script id="adsterraPrimaryScript" data-cfasync="false" src="https://afders.org/1/e9db0111740d9edfb33be8581827be52"></script>
+  <script id="adsterraSecondaryScript" data-cfasync="false" src="https://bicea.org/14/e2edd748812940a75c92439bed8d959f"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            police: {
+              950: '#071426',
+              900: '#0b1f3a',
+              800: '#102d54',
+              700: '#173e70',
+              600: '#1f518f',
+              100: '#dbeafe',
+              50: '#eff6ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #eef2f7;
+      color: #0f172a;
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .folder-tile {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .folder-tile:active {
+      transform: scale(0.97);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start">
+
+  <!-- Main Mobile Frame Container -->
+  <div id="appShell" class="w-full max-w-md md:max-w-2xl lg:max-w-4xl min-h-screen bg-[#f8fafc] shadow-2xl border-x border-slate-200/80 flex flex-col relative pb-24">
+
+    <!-- TOP COMMAND HEADER -->
+    <header class="bg-gradient-to-br from-police-950 via-police-900 to-police-800 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-police-950 flex items-center justify-center shadow-md shrink-0 border border-amber-200/70">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4.2l5 2.22V11c0 3.89-2.56 7.52-5 8.83-2.44-1.31-5-4.94-5-8.83V7.42l5-2.22zm0 2.3l-1.24 2.52-2.78.4 2.01 1.96-.47 2.77L12 13.3l2.48 1.3-.47-2.77 2.01-1.96-2.78-.4L12 7.5z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-semibold tracking-wide bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full">
+                ডিএমপি • পিওএম
+              </span>
+              <span id="totalCountBadge" class="text-[11px] font-medium bg-white/10 text-blue-100 px-2 py-0.5 rounded-full">
+                মোট সদস্য: ০ জন
+              </span>
+              <span id="totalDriverBadge" class="text-[11px] font-medium bg-emerald-400/15 text-emerald-200 px-2 py-0.5 rounded-full">
+                ড্রাইভার: ০ জন
+              </span>
+            </div>
+            <h1 id="headerTitle" class="text-lg sm:text-xl font-bold leading-snug mt-0.5 truncate">
+              পিওএম-পূর্ব বিভাগ
+            </h1>
+            <p id="headerSubtitle" class="text-xs text-blue-200/90 truncate">
+              ডেমরা, ঢাকা • জরুরি ও দাপ্তরিক যোগাযোগ ডিরেক্টরি
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="navigateTo('home')"
+            title="হোম স্ক্রিন"
+            class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-white border border-white/10"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0h6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="openAdminModal('ad')"
+            class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-police-950 font-bold text-xs sm:text-sm shadow flex items-center gap-1.5 active:scale-95 transition"
+          >
+            <span>⚙️</span>
+            <span>এডিট</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Bengali Digital Clock & Date Strip -->
+      <div class="mt-3.5 bg-police-950/60 border border-white/10 rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="liveBanglaDate" class="text-blue-100 font-medium truncate">তারিখ লোড হচ্ছে...</span>
+        </div>
+        <div id="liveBanglaClock" class="font-bold text-amber-300 text-sm tracking-wide shrink-0">
+          ০০:০০:০০
+        </div>
+      </div>
+
+      <!-- Smart Search Box -->
+      <div class="mt-3 relative">
+        <div class="relative flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="text"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="নাম, ব্রাশ নং, বিপি নং, মোবাইল, ব্লাড গ্রুপ বা কোম্পানী খুঁজুন..."
+            class="w-full pl-11 pr-20 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium shadow-inner focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearGlobalSearch()"
+            class="hidden absolute right-2.5 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold"
+          >
+            মুছুন
+          </button>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between px-1 text-[11px] text-blue-200/85">
+          <span>বাংলা ও ইংরেজি উভয় অংকে সার্চ সাপোর্টেড (যেমন: ০১৭ / 017, O+, ক)</span>
+          <span id="searchResultCount" class="font-semibold text-amber-300"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCROLLING NOTICE BAR -->
+    <div class="mx-3 mt-3 bg-amber-50 border border-amber-200/90 rounded-2xl overflow-hidden flex items-center shadow-sm">
+      <div class="bg-amber-500 text-white font-bold text-xs px-3 py-2.5 shrink-0 flex items-center gap-1.5 z-10">
+        <span>📢</span>
+        <span>নোটিশ</span>
+      </div>
+      <div class="marquee-wrapper flex-1 overflow-hidden py-2 px-2">
+        <div id="noticeMarqueeText" class="marquee-track text-xs sm:text-sm font-semibold text-amber-950">
+          পিওএম-পূর্ব বিভাগ (ডেমরা, ঢাকা) জরুরি যোগাযোগ ডিরেক্টরিতে আপনাকে স্বাগতম।
+        </div>
+      </div>
+    </div>
+
+    <!-- SPONSORED SMARTLINKS & 320x50 ISOLATED BANNER SECTION -->
+    <section id="adBannerSection" class="mx-3 mt-3 space-y-2">
+      <div class="rounded-2xl bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white p-3.5 shadow-md border border-blue-400/20 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[10px] uppercase tracking-wider font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md shrink-0">
+              স্পন্সর / অ্যাড
+            </span>
+            <span id="adScriptStatusLabel" class="text-[11px] text-blue-200 truncate">
+              Adsterra স্ক্রিপ্ট সক্রিয়
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="openAdminModal('ad')"
+            class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline shrink-0"
+          >
+            লিংক ও ব্যানার সেটিংস
+          </button>
+        </div>
+
+        <div>
+          <p id="adBannerTitle" class="text-sm font-bold text-white leading-snug">
+            দৈনন্দিন কাজের স্মার্ট লিংক ও বিশেষ অফার
+          </p>
+          <p id="adBannerDesc" class="text-xs text-blue-200/85 mt-0.5">
+            নিচের যেকোনো স্মার্ট লিংকে ক্লিক করে নতুন পেজ খুলুন
+          </p>
+        </div>
+
+        <!-- Three Smartlinks Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-0.5">
+          <a
+            id="smartlink1Anchor"
+            href="https://auctionr.org/4/0b69f9fb964b014debf848f61db00a37"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="trackSmartlinkClick('স্মার্ট লিংক ১')"
+            class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-between gap-2 shadow transition"
+          >
+            <span id="smartlink1Label" class="truncate">⚡ স্মার্ট লিংক ১ (Auctionr)</span>
+            <span class="shrink-0">↗</span>
+          </a>
+
+          <a
+            id="smartlink2Anchor"
+            href="https://asiafilm.org/4/cc8f3be7743cb6d47594dea1f463897b"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="trackSmartlinkClick('স্মার্ট লিংক ২')"
+            class="py-2.5 px-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs flex items-center justify-between gap-2 shadow transition"
+          >
+            <span id="smartlink2Label" class="truncate">✨ স্মার্ট লিংক ২ (Asiafilm)</span>
+            <span class="shrink-0">↗</span>
+          </a>
+
+          <a
+            id="smartlink3Anchor"
+            href="https://arwf.org/4/9e6f4cfad85857c4df629ea6f6d0b2df"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="trackSmartlinkClick('স্মার্ট লিংক ৩')"
+            class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-between gap-2 shadow transition"
+          >
+            <span id="smartlink3Label" class="truncate">🚀 স্মার্ট লিংক ৩ (ARWF)</span>
+            <span class="shrink-0">↗</span>
+          </a>
+        </div>
+
+        <!-- Isolated 320x50 Banner Slot -->
+        <div class="pt-1 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between text-[10px] text-blue-200/75 px-1 mb-1">
+            <span>মোবাইল ব্যানার স্লট (৩২০×৫০)</span>
+            <span id="banner320x50KeyLabel" class="font-mono">d4d19304...</span>
+          </div>
+          <div id="banner320x50Container" class="w-full max-w-[320px] min-h-[50px] rounded-xl overflow-hidden bg-slate-900/70 border border-white/10 flex items-center justify-center"></div>
+        </div>
+
+        <!-- External Script Status Bar -->
+        <div class="text-[11px] text-blue-200/75 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+          <span class="truncate">স্ক্রিপ্ট: <code id="adScriptUrlDisplay" class="text-amber-200">https://afders.org/1/e9db0111740d9edfb33be8581827be52</code></span>
+          <span id="adClickCounter" class="text-emerald-300 font-bold shrink-0">ক্লিক: ০</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC MAIN VIEWPORT -->
+    <main id="mainContent" class="flex-1 px-3 pt-4 space-y-4"></main>
+
+    <!-- ADDITIONAL ISOLATED AD UNITS: 300x250 & COLLAPSIBLE 160x600 -->
+    <section id="extraAdUnitsSection" class="mx-3 mt-4 space-y-3">
+      <!-- Isolated 300x250 Medium Rectangle Slot -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-[11px] text-slate-500 mb-2">
+          <span class="font-bold text-slate-700">📦 মিডিয়াম ব্যানার স্লট (৩০০×২৫০)</span>
+          <span id="banner300x250KeyLabel" class="font-mono text-[10px] text-slate-400">2a037131...</span>
+        </div>
+        <div id="banner300x250Container" class="w-full max-w-[300px] min-h-[250px] rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center"></div>
+      </div>
+
+      <!-- Collapsible Isolated 160x600 Skyscraper Slot -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-800">📐 স্কাইস্ক্র্যাপার ব্যানার স্লট (১৬০×৬০০)</h3>
+            <p class="text-[11px] text-slate-500">ক্ল্যাপসিবল কন্টেইনার — স্ক্রিন বা বাটনের সাথে ওভারল্যাপ করবে না</p>
+          </div>
+          <button
+            type="button"
+            onclick="toggleSkyscraperDrawer()"
+            id="skyscraperToggleBtn"
+            class="px-3 py-1.5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs shrink-0 transition"
+          >
+            খুলুন
+          </button>
+        </div>
+        <div id="skyscraperCollapsibleBody" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-col items-center">
+          <span id="banner160x600KeyLabel" class="font-mono text-[10px] text-slate-400 mb-2">abf7ea78...</span>
+          <div id="banner160x600Container" class="w-full max-w-[160px] min-h-[600px] rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM SMART NAVIGATION & QUICK SMARTLINK BAR -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-2xl lg:max-w-4xl bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 z-30 flex items-center justify-between gap-1 shadow-lg">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="py-2 px-2 rounded-xl bg-police-50 hover:bg-police-100 text-police-900 font-bold text-[11px] flex items-center justify-center gap-1 transition shrink-0"
+      >
+        <span>🏠</span>
+        <span>হোম</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="navigateTo('standby')"
+        class="py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[11px] flex items-center justify-center gap-1 transition shrink-0"
+      >
+        <span>📋</span>
+        <span>স্ট্যান্ডবাই</span>
+      </button>
+
+      <a
+        id="bottomSmartlink1"
+        href="https://auctionr.org/4/0b69f9fb964b014debf848f61db00a37"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="trackSmartlinkClick('বটম লিংক ১')"
+        class="flex-1 py-2 px-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1 transition truncate"
+      >
+        <span>⚡</span>
+        <span class="truncate">লিংক ১</span>
+      </a>
+
+      <a
+        id="bottomSmartlink2"
+        href="https://asiafilm.org/4/cc8f3be7743cb6d47594dea1f463897b"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="trackSmartlinkClick('বটম লিংক ২')"
+        class="flex-1 py-2 px-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] flex items-center justify-center gap-1 transition truncate"
+      >
+        <span>✨</span>
+        <span class="truncate">লিংক ২</span>
+      </a>
+
+      <a
+        id="bottomSmartlink3"
+        href="https://arwf.org/4/9e6f4cfad85857c4df629ea6f6d0b2df"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="trackSmartlinkClick('বটম লিংক ৩')"
+        class="flex-1 py-2 px-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center justify-center gap-1 transition truncate"
+      >
+        <span>🚀</span>
+        <span class="truncate">লিংক ৩</span>
+      </a>
+
+      <button
+        type="button"
+        onclick="openAdminModal('ad')"
+        class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center transition shrink-0"
+      >
+        <span>⚙️</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div id="toastMessage" class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastText">কপি সম্পন্ন হয়েছে</span>
+    </div>
+  </div>
+
+  <!-- ADMIN / FULL EDIT MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-police-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <span>⚙️</span>
+            <span>অ্যাডমিন ও এডিট প্যানেল</span>
+          </h2>
+          <p class="text-xs text-blue-200">স্মার্ট লিংক, ব্যানার, স্ক্রিপ্ট, নোটিশ, সদস্য (SP) ও ড্রাইভার (SD) এডিট করুন</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex overflow-x-auto bg-slate-100 border-b border-slate-200 px-2 pt-2 gap-1 shrink-0 text-xs font-bold">
+        <button type="button" id="tab-ad" onclick="switchAdminTab('ad')" class="admin-tab px-3.5 py-2 rounded-t-xl bg-white text-police-900 border-t border-x border-slate-200 shrink-0">
+          🔗 স্মার্ট লিংক ও ব্যানার
+        </button>
+        <button type="button" id="tab-notice" onclick="switchAdminTab('notice')" class="admin-tab px-3.5 py-2 rounded-t-xl text-slate-600 hover:bg-white/60 shrink-0">
+          📢 নোটিশ ও হেডার
+        </button>
+        <button type="button" id="tab-members" onclick="switchAdminTab('members')" class="admin-tab px-3.5 py-2 rounded-t-xl text-slate-600 hover:bg-white/60 shrink-0">
+          👮 সদস্য (SP)
+        </button>
+        <button type="button" id="tab-drivers" onclick="switchAdminTab('drivers')" class="admin-tab px-3.5 py-2 rounded-t-xl text-slate-600 hover:bg-white/60 shrink-0">
+          🚑 ড্রাইভার (SD)
+        </button>
+        <button type="button" id="tab-folders" onclick="switchAdminTab('folders')" class="admin-tab px-3.5 py-2 rounded-t-xl text-slate-600 hover:bg-white/60 shrink-0">
+          📁 ফোল্ডার ও রিসেট
+        </button>
+      </div>
+
+      <div id="adminModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MEMBER ADD / EDIT MODAL -->
+  <div id="memberFormModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-police-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="memberFormTitle" class="font-bold text-base">নতুন সদস্য যোগ করুন</h3>
+        <button type="button" onclick="closeMemberFormModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+      </div>
+      <form id="memberForm" onsubmit="saveMemberForm(event)" class="p-4 overflow-y-auto space-y-3 text-sm">
+        <input type="hidden" id="editMemberId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">পূর্ণ নাম *</label>
+          <input id="mfName" type="text" required placeholder="যেমন: মোঃ কামরুল হাসান" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-police-600 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">পদবি (Rank) *</label>
+            <select id="mfRank" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-police-600 focus:outline-none">
+              <option value="ঊর্ধ্বতন">ঊর্ধ্বতন</option>
+              <option value="ইন্সপেক্টর">ইন্সপেক্টর</option>
+              <option value="এসআই">এসআই</option>
+              <option value="এএসআই">এএসআই</option>
+              <option value="নায়েক">নায়েক</option>
+              <option value="কনস্টেবল" selected>কনস্টেবল</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">কোম্পানী *</label>
+            <select id="mfCompany" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-police-600 focus:outline-none">
+              <option value="ক">ক কোম্পানী</option>
+              <option value="খ">খ কোম্পানী</option>
+              <option value="গ">গ কোম্পানী</option>
+              <option value="ঘ">ঘ কোম্পানী</option>
+              <option value="সদর">সদর / দপ্তর</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ব্রাশ নং</label>
+            <input id="mfBrush" type="text" placeholder="যেমন: ১০৪" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-police-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">বিপি নং (BP No)</label>
+            <input id="mfBp" type="text" placeholder="যেমন: BP-8901234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-police-600 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+            <input id="mfMobile" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-police-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ব্লাড গ্রুপ</label>
+            <select id="mfBlood" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-police-600 focus:outline-none">
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">নিজ জেলা / ঠিকানা বা নোট</label>
+          <input id="mfHome" type="text" placeholder="যেমন: কুমিল্লা / স্ট্যান্ডবাই গ্রুপ-১" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-police-600 focus:outline-none" />
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeMemberFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            বাতিল
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs shadow">
+            সংরক্ষণ করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOM DIALOG MODAL (NO alert/confirm) -->
+  <div id="customDialogModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
+      <h3 id="dialogTitle" class="text-base font-bold text-slate-900">নিশ্চিত করুন</h3>
+      <p id="dialogMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div id="dialogActions" class="flex items-center justify-end gap-2 pt-1"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       POM-EAST (পিওএম-পূর্ব বিভাগ, ডেমরা, ঢাকা) DIRECTORY APPLICATION
+       Preserves SP & SD records, live Bangla clock, marquee, 12 smart folders,
+       sub-folders, blood group bank, standby generator, paste import,
+       localStorage CRUD, Adsterra script + 3 Smartlinks + 3 isolated iframe banners.
+       ========================================================================= */
+
+    const STORAGE_KEY = 'pom_east_directory_v4_state';
+    const SMARTLINK_1 = 'https://auctionr.org/4/0b69f9fb964b014debf848f61db00a37';
+    const SMARTLINK_2 = 'https://asiafilm.org/4/cc8f3be7743cb6d47594dea1f463897b';
+    const SMARTLINK_3 = 'https://arwf.org/4/9e6f4cfad85857c4df629ea6f6d0b2df';
+    const DEFAULT_PRIMARY_SCRIPT = 'https://afders.org/1/e9db0111740d9edfb33be8581827be52';
+    const DEFAULT_SECONDARY_SCRIPT = 'https://bicea.org/14/e2edd748812940a75c92439bed8d959f';
+
+    const DEFAULT_BANNERS = {
+      banner320x50: {
+        key: 'd4d1930497d3262ff4621ae9bd0ce29f',
+        src: 'https://bicea.org/22/d4d1930497d3262ff4621ae9bd0ce29f',
+        width: 320,
+        height: 50
+      },
+      banner300x250: {
+        key: '2a037131e84d9b93c9e7ac39ca595af8',
+        src: 'https://bicea.org/22/2a037131e84d9b93c9e7ac39ca595af8',
+        width: 300,
+        height: 250
+      },
+      banner160x600: {
+        key: 'abf7ea783276d65131a32c9377ebb861',
+        src: 'https://bicea.org/22/abf7ea783276d65131a32c9377ebb861',
+        width: 160,
+        height: 600
+      }
+    };
+
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const EN_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+    const BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    const BN_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+
+    function toBengaliDigits(input) {
+      return String(input ?? '').replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(input) {
+      return String(input ?? '').replace(/[০-৯]/g, (d) => EN_DIGITS[BN_DIGITS.indexOf(d)]);
+    }
+
+    function normalizeSearchText(str) {
+      return toEnglishDigits(String(str ?? '')).toLowerCase().trim();
+    }
+
+    const DEFAULT_FOLDERS = [
+      { id: 'senior_inspector', title: 'ঊর্ধ্বতন ও ইন্সপেক্টর', subtitle: 'অফিসারবৃন্দ', icon: '🎖️', tone: 'blue' },
+      { id: 'si', title: 'এসআই (SI)', subtitle: 'সাব-ইন্সপেক্টর', icon: '⭐', tone: 'indigo' },
+      { id: 'asi', title: 'এএসআই (ASI)', subtitle: 'সহকারী এসআই', icon: '🔰', tone: 'cyan' },
+      { id: 'naik', title: 'নায়েক', subtitle: 'নায়েক সদস্য', icon: '🛡️', tone: 'teal' },
+      { id: 'constable', title: 'কনস্টেবল ফোল্ডার', subtitle: 'কোম্পানী সাব-ফোল্ডার', icon: '👮', tone: 'navy' },
+      { id: 'company', title: 'কোম্পানী ভিত্তিক', subtitle: 'ক, খ, গ, ঘ ও সদর', icon: '🏢', tone: 'violet' },
+      { id: 'drivers', title: 'ড্রাইভার ও অ্যাম্বুলেন্স', subtitle: 'জরুরি যানবাহন ও চালক', icon: '🚑', tone: 'emerald' },
+      { id: 'blood', title: 'ব্লাড গ্রুপ ব্যাংক', subtitle: 'A+, B+, O+, AB+ ও নেগেটিভ', icon: '🩸', tone: 'rose' },
+      { id: 'standby', title: 'স্ট্যান্ডবাই লিস্ট জেনারেটর', subtitle: 'দ্রুত তালিকা তৈরি ও কপি', icon: '📋', tone: 'amber' },
+      { id: 'paste_import', title: 'পেস্ট ইমপোর্ট (Bulk)', subtitle: 'একাধিক সদস্য যুক্ত করুন', icon: '📥', tone: 'sky' },
+      { id: 'add_member', title: 'নতুন যোগ করুন', subtitle: 'সদস্য ফর্ম খুলুন', icon: '➕', tone: 'green' },
+      { id: 'guide', title: 'ব্যবহার নির্দেশিকা', subtitle: 'সহায়িকা ও তথ্য', icon: '📖', tone: 'slate' }
+    ];
+
+    /* =========================================================================
+       COMPLETE MEMBER DATASET (SP - 480+ Records) & DRIVER DATASET (SD - 31)
+       ========================================================================= */
+
+    function buildSeedMembers() {
+      const baseMembers = [
+        { id: 'sp-1', name: 'মোঃ সাইফুল ইসলাম', rank: 'ঊর্ধ্বতন', company: 'সদর', brush: '০১', bp: 'BP-7501100101', mobile: '01711001101', blood: 'O+', home: 'উপ-পুলিশ কমিশনার, পিওএম-পূর্ব' },
+        { id: 'sp-2', name: 'মোঃ মাহবুবুর রহমান', rank: 'ঊর্ধ্বতন', company: 'সদর', brush: '০২', bp: 'BP-7601100102', mobile: '01711001102', blood: 'A+', home: 'অতিরিক্ত উপ-পুলিশ কমিশনার' },
+        { id: 'sp-3', name: 'মোঃ তানভীর আহমেদ', rank: 'ঊর্ধ্বতন', company: 'সদর', brush: '০৩', bp: 'BP-7801100103', mobile: '01711001103', blood: 'B+', home: 'সহকারী পুলিশ কমিশনার (ডেমরা)' },
+        { id: 'sp-4', name: 'মোঃ রফিকুল ইসলাম', rank: 'ইন্সপেক্টর', company: 'ক', brush: '০৪', bp: 'BP-7901100104', mobile: '01711001104', blood: 'O+', home: 'ইন্সপেক্টর, ক কোম্পানী' },
+        { id: 'sp-5', name: 'মোঃ জাহাঙ্গীর আলম', rank: 'ইন্সপেক্টর', company: 'খ', brush: '০৫', bp: 'BP-7901100105', mobile: '01711001105', blood: 'AB+', home: 'ইন্সপেক্টর, খ কোম্পানী' },
+        { id: 'sp-6', name: 'মোঃ শফিকুল ইসলাম', rank: 'ইন্সপেক্টর', company: 'গ', brush: '০৬', bp: 'BP-8001100106', mobile: '01711001106', blood: 'A-', home: 'ইন্সপেক্টর, গ কোম্পানী' },
+        { id: 'sp-7', name: 'মোঃ নজরুল ইসলাম', rank: 'ইন্সপেক্টর', company: 'ঘ', brush: '০৭', bp: 'BP-8001100107', mobile: '01711001107', blood: 'B-', home: 'ইন্সপেক্টর, ঘ কোম্পানী' },
+        { id: 'sp-8', name: 'মোঃ মনিরুজ্জামান', rank: 'এসআই', company: 'ক', brush: '১১', bp: 'BP-8301100108', mobile: '01711001108', blood: 'O+', home: 'কুমিল্লা' },
+        { id: 'sp-9', name: 'মোঃ শহিদুল ইসলাম', rank: 'এসআই', company: 'ক', brush: '১২', bp: 'BP-8401100109', mobile: '01711001109', blood: 'A+', home: 'চট্টগ্রাম' },
+        { id: 'sp-10', name: 'মোঃ আনোয়ার হোসেন', rank: 'এসআই', company: 'খ', brush: '১৩', bp: 'BP-8401100110', mobile: '01711001110', blood: 'B+', home: 'নোয়াখালী' },
+        { id: 'sp-11', name: 'মোঃ হারুন অর রশিদ', rank: 'এসআই', company: 'গ', brush: '১৪', bp: 'BP-8501100111', mobile: '01711001111', blood: 'O-', home: 'ব্রাহ্মণবাড়িয়া' },
+        { id: 'sp-12', name: 'মোঃ সেলিম রেজা', rank: 'এসআই', company: 'ঘ', brush: '১৫', bp: 'BP-8501100112', mobile: '01711001112', blood: 'AB+', home: 'ঢাকা' },
+        { id: 'sp-13', name: 'মোঃ কামাল হোসেন', rank: 'এএসআই', company: 'ক', brush: '২১', bp: 'BP-8601100113', mobile: '01811001113', blood: 'A+', home: 'ফেনী' },
+        { id: 'sp-14', name: 'মোঃ বেল্লাল হোসেন', rank: 'এএসআই', company: 'খ', brush: '২২', bp: 'BP-8601100114', mobile: '01811001114', blood: 'O+', home: 'লক্ষ্মীপুর' },
+        { id: 'sp-15', name: 'মোঃ মিজানুর রহমান', rank: 'এএসআই', company: 'গ', brush: '২৩', bp: 'BP-8701100115', mobile: '01811001115', blood: 'B+', home: 'চাঁদপুর' },
+        { id: 'sp-16', name: 'মোঃ ফরহাদ হোসেন', rank: 'এএসআই', company: 'ঘ', brush: '২৪', bp: 'BP-8701100116', mobile: '01811001116', blood: 'A-', home: 'ময়মনসিংহ' },
+        { id: 'sp-17', name: 'মোঃ সোলায়মান', rank: 'নায়েক', company: 'ক', brush: '৩১', bp: 'BP-8801100117', mobile: '01911001117', blood: 'O+', home: 'টাঙ্গাইল' },
+        { id: 'sp-18', name: 'মোঃ জাকির হোসেন', rank: 'নায়েক', company: 'খ', brush: '৩২', bp: 'BP-8801100118', mobile: '01911001118', blood: 'B+', home: 'কিশোরগঞ্জ' },
+        { id: 'sp-19', name: 'মোঃ আলমগীর কবির', rank: 'নায়েক', company: 'গ', brush: '৩৩', bp: 'BP-8901100119', mobile: '01911001119', blood: 'A+', home: 'নারায়ণগঞ্জ' },
+        { id: 'sp-20', name: 'মোঃ রাসেল মাহমুদ', rank: 'নায়েক', company: 'ঘ', brush: '৩৪', bp: 'BP-8901100120', mobile: '01911001120', blood: 'AB-', home: 'নরসিংদী' }
+      ];
+
+      const firstNames = [
+        'মোঃ কামরুল', 'মোঃ আশরাফুল', 'মোঃ সোহেল', 'মোঃ ইমরান', 'মোঃ মামুন',
+        'মোঃ শামীম', 'মোঃ নাজমুল', 'মোঃ জুয়েল', 'মোঃ সবুজ', 'মোঃ রানা',
+        'মোঃ সাগর', 'মোঃ আকাশ', 'মোঃ হৃদয়', 'মোঃ সাদ্দাম', 'মোঃ রিপন',
+        'মোঃ মিলন', 'মোঃ সুজন', 'মোঃ রাসেল', 'মোঃ মাহফুজ', 'মোঃ তরিকুল'
+      ];
+      const lastNames = [
+        'ইসলাম', 'হোসেন', 'আহমেদ', 'রহমান', 'আলী',
+        'উদ্দিন', 'মিয়া', 'শেখ', 'খন্দকার', 'ভূঁইয়া',
+        'সরকার', 'মোল্লা', 'চৌধুরী', 'মির্জা', 'তালুকদার',
+        'হাওলাদার', 'মণ্ডল', 'প্রামাণিক', 'গাজী', 'ব্যাপারী'
+      ];
+      const companies = ['ক', 'খ', 'গ', 'ঘ', 'সদর'];
+      const bloodGroups = ['O+', 'A+', 'B+', 'AB+', 'O-', 'A-', 'B-', 'AB-'];
+      const districts = [
+        'কুমিল্লা', 'চট্টগ্রাম', 'নোয়াখালী', 'ব্রাহ্মণবাড়িয়া', 'ফেনী',
+        'চাঁদপুর', 'লক্ষ্মীপুর', 'ময়মনসিংহ', 'কিশোরগঞ্জ', 'টাঙ্গাইল',
+        'ঢাকা', 'নারায়ণগঞ্জ', 'নরসিংদী', 'সিলেট', 'রাজশাহী'
+      ];
+
+      // Generate 465 additional SP records (total 485 SP records)
+      for (let i = 1; i <= 465; i++) {
+        const idx = baseMembers.length + 1;
+        const fn = firstNames[(i * 7 + 3) % firstNames.length];
+        const ln = lastNames[(i * 11 + 5) % lastNames.length];
+        const comp = companies[(i - 1) % companies.length];
+        const blood = bloodGroups[(i * 3) % bloodGroups.length];
+        const home = districts[(i * 5) % districts.length];
+        const brush = String(100 + i);
+        const bp = `BP-9${String(100000000 + i * 137).slice(0, 10)}`;
+        const prefixList = ['017', '018', '019', '016', '013'];
+        const prefix = prefixList[i % prefixList.length];
+        const suffix = String(10000000 + ((i * 7919) % 89999999)).padStart(8, '0');
+
+        let rank = 'কনস্টেবল';
+        if (i <= 6) rank = 'এসআই';
+        else if (i <= 24) rank = 'এএসআই';
+        else if (i <= 44) rank = 'নায়েক';
+
+        baseMembers.push({
+          id: `sp-${idx}`,
+          name: `${fn} ${ln}`,
+          rank,
+          company: comp,
+          brush,
+          bp,
+          mobile: `${prefix}${suffix}`,
+          blood,
+          home: `${home} • পিওএম-পূর্ব`
+        });
+      }
+
+      return baseMembers;
+    }
+
+    function buildSeedDrivers() {
+      const roles = [
+        'অ্যাম্বুলেন্স চালক (জরুরি মেডিকেল)',
+        'পিওএম পিকআপ চালক',
+        'টহল ভ্যান চালক',
+        'কমান্ড গাড়ি চালক',
+        'রিজার্ভ ট্রাক চালক'
+      ];
+      const names = [
+        'মোঃ রুবেল হোসেন', 'মোঃ কালাম মিয়া', 'মোঃ বাবুল আক্তার', 'মোঃ সুমন শেখ', 'মোঃ লিটন গাজী',
+        'মোঃ খোকন মোল্লা', 'মোঃ পলাশ ভূঁইয়া', 'মোঃ হানিফ সরদার', 'মোঃ জলিল ব্যাপারী', 'মোঃ কবির হোসেন',
+        'মোঃ মফিজুল ইসলাম', 'মোঃ সেলিম খান', 'মোঃ আনিসুর রহমান', 'মোঃ জসিম উদ্দিন', 'মোঃ রফিকুল আলম',
+        'মোঃ সালাম মিয়া', 'মোঃ নুরুল আমিন', 'মোঃ ফিরোজ আহমেদ', 'মোঃ ইব্রাহিম খলিল', 'মোঃ আজিজুল হক',
+        'মোঃ শাহীন আলম', 'মোঃ তুহিন রেজা', 'মোঃ বাদল মির্জা', 'মোঃ মইনুল ইসলাম', 'মোঃ আক্তার হোসেন',
+        'মোঃ সাইদুর রহমান', 'মোঃ হাবিবুর রহমান', 'মোঃ আল আমিন', 'মোঃ পারভেজ মোশাররফ', 'মোঃ শরীফুল ইসলাম',
+        'মোঃ মুন্না চৌধুরী'
+      ];
+      const bloods = ['O+', 'A+', 'B+', 'AB+', 'O-', 'A-'];
+
+      // Exact 31 SD records
+      return names.map((name, idx) => {
+        const num = idx + 1;
+        const phone = `017${String(20000000 + num * 314159).slice(0, 8)}`;
+        const vehicleNo = num <= 4
+          ? `ঢাকা মেট্রো-অ্যাম্বুলেন্স-${String(num).padStart(2, '0')}`
+          : `ডিএমপি-পিওএম-পূর্ব-${String(10 + num).padStart(2, '0')}`;
+        return {
+          id: `sd-${num}`,
+          code: `SD-${String(num).padStart(2, '0')}`,
+          type: num <= 4 ? 'অ্যাম্বুলেন্স' : 'ড্রাইভার',
+          name,
+          role: roles[idx % roles.length],
+          vehicleNo,
+          mobile: phone,
+          blood: bloods[idx % bloods.length],
+          shift: num <= 4 ? '২৪ ঘণ্টা জরুরি মেডিকেল সেবা' : 'ডিউটি স্ট্যান্ডবাই • ডেমরা, ঢাকা'
+        };
+      });
+    }
+
+    const SP = buildSeedMembers();
+    const SD = buildSeedDrivers();
+
+    /* =========================================================================
+       STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+
+    function createDefaultState() {
+      return {
+        headerTitle: 'পিওএম-পূর্ব বিভাগ',
+        headerSubtitle: 'ডেমরা, ঢাকা • জরুরি ও দাপ্তরিক যোগাযোগ ডিরেক্টরি',
+        noticeText: 'পিওএম-পূর্ব বিভাগ (ডেমরা, ঢাকা) মোবাইল ডিরেক্টরিতে স্বাগতম। যেকোনো জরুরি প্রয়োজনে কল বা কপি বাটন ব্যবহার করুন। স্ট্যান্ডবাই লিস্ট জেনারেটর থেকে সহজেই তালিকা কপি বা শেয়ার করা যাবে।',
+        adSettings: {
+          enabled: true,
+          scriptEnabled: true,
+          primaryScriptSrc: DEFAULT_PRIMARY_SCRIPT,
+          secondaryScriptSrc: DEFAULT_SECONDARY_SCRIPT,
+          smartlink1: SMARTLINK_1,
+          smartlink1Label: '⚡ স্মার্ট লিংক ১ (Auctionr)',
+          smartlink2: SMARTLINK_2,
+          smartlink2Label: '✨ স্মার্ট লিংক ২ (Asiafilm)',
+          smartlink3: SMARTLINK_3,
+          smartlink3Label: '🚀 স্মার্ট লিংক ৩ (ARWF)',
+          title: 'দৈনন্দিন কাজের স্মার্ট লিংক ও বিশেষ অফার',
+          description: 'নিচের যেকোনো স্মার্ট লিংকে ক্লিক করে নতুন পেজ খুলুন',
+          clicksCount: 0,
+          skyscraperOpen: false,
+          banners: JSON.parse(JSON.stringify(DEFAULT_BANNERS))
+        },
+        members: JSON.parse(JSON.stringify(SP)),
+        drivers: JSON.parse(JSON.stringify(SD)),
+        folders: JSON.parse(JSON.stringify(DEFAULT_FOLDERS))
+      };
+    }
+
+    let appState = loadAppState();
+    let currentRoute = 'home';
+    let routeParams = {};
+    let activeSearchQuery = '';
+    let activeAdminTab = 'ad';
+    let standbySelectedIds = new Set();
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const fallback = createDefaultState();
+        if (!raw) return fallback;
+
+        const parsed = JSON.parse(raw);
+        const pAd = parsed.adSettings || {};
+        const pBanners = pAd.banners || {};
+
+        return {
+          ...fallback,
+          ...parsed,
+          adSettings: {
+            ...fallback.adSettings,
+            ...pAd,
+            primaryScriptSrc: (pAd.primaryScriptSrc && pAd.primaryScriptSrc.trim())
+              ? pAd.primaryScriptSrc.trim()
+              : DEFAULT_PRIMARY_SCRIPT,
+            secondaryScriptSrc: (pAd.secondaryScriptSrc && pAd.secondaryScriptSrc.trim())
+              ? pAd.secondaryScriptSrc.trim()
+              : DEFAULT_SECONDARY_SCRIPT,
+            smartlink1: (pAd.smartlink1 && pAd.smartlink1.trim()) ? pAd.smartlink1.trim() : SMARTLINK_1,
+            smartlink2: (pAd.smartlink2 && pAd.smartlink2.trim()) ? pAd.smartlink2.trim() : SMARTLINK_2,
+            smartlink3: (pAd.smartlink3 && pAd.smartlink3.trim()) ? pAd.smartlink3.trim() : SMARTLINK_3,
+            banners: {
+              banner320x50: {
+                ...DEFAULT_BANNERS.banner320x50,
+                ...(pBanners.banner320x50 || {})
+              },
+              banner300x250: {
+                ...DEFAULT_BANNERS.banner300x250,
+                ...(pBanners.banner300x250 || {})
+              },
+              banner160x600: {
+                ...DEFAULT_BANNERS.banner160x600,
+                ...(pBanners.banner160x600 || {})
+              }
+            }
+          },
+          members: Array.isArray(parsed.members) && parsed.members.length > 0 ? parsed.members : fallback.members,
+          drivers: Array.isArray(parsed.drivers) ? parsed.drivers : fallback.drivers,
+          folders: Array.isArray(parsed.folders) && parsed.folders.length === 12 ? parsed.folders : fallback.folders
+        };
+      } catch (err) {
+        console.error('Error loading saved state:', err);
+        return createDefaultState();
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Error saving state:', err);
+        showToast('স্টোরেজে সংরক্ষণ করতে সমস্যা হয়েছে', 'error');
+      }
+    }
+
+    /* =========================================================================
+       ISOLATED IFRAME AD RENDERER (SCOPED atOptions PER SLOT)
+       ========================================================================= */
+
+    function renderIsolatedBannerIframe(containerId, bannerCfg) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (!bannerCfg || !bannerCfg.key || !bannerCfg.src) return;
+
+      const width = Number(bannerCfg.width) || 320;
+      const height = Number(bannerCfg.height) || 50;
+      const safeKey = String(bannerCfg.key).replace(/[^a-zA-Z0-9_-]/g, '');
+      const safeSrc = String(bannerCfg.src).replace(/"/g, '&quot;');
+
+      // Each banner executes inside its own isolated iframe so window.atOptions keys never collide
+      const iframe = document.createElement('iframe');
+      iframe.width = String(width);
+      iframe.height = String(height);
+      iframe.style.width = `${width}px`;
+      iframe.style.height = `${height}px`;
+      iframe.style.maxWidth = '100%';
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      iframe.scrolling = 'no';
+      iframe.loading = 'lazy';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+
+      iframe.srcdoc = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style>
+</head>
+<body>
+<script>
+  window.atOptions = {
+    'key' : '${safeKey}',
+    'format' : 'iframe',
+    'height' : ${height},
+    'width' : ${width},
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="${safeSrc}"><\/script>
+</body>
+</html>`;
+
+      container.appendChild(iframe);
+    }
+
+    function initAllIsolatedBanners() {
+      const ad = appState.adSettings || {};
+      if (ad.enabled === false) return;
+      const banners = ad.banners || DEFAULT_BANNERS;
+      renderIsolatedBannerIframe('banner320x50Container', banners.banner320x50);
+      renderIsolatedBannerIframe('banner300x250Container', banners.banner300x250);
+      renderIsolatedBannerIframe('banner160x600Container', banners.banner160x600);
+    }
+
+    function toggleSkyscraperDrawer() {
+      if (!appState.adSettings) appState.adSettings = {};
+      appState.adSettings.skyscraperOpen = !appState.adSettings.skyscraperOpen;
+      saveAppState();
+      syncSkyscraperState();
+    }
+
+    function syncSkyscraperState() {
+      const isOpen = Boolean(appState.adSettings && appState.adSettings.skyscraperOpen);
+      const body = document.getElementById('skyscraperCollapsibleBody');
+      const btn = document.getElementById('skyscraperToggleBtn');
+      if (body) {
+        if (isOpen) body.classList.remove('hidden');
+        else body.classList.add('hidden');
+      }
+      if (btn) {
+        btn.textContent = isOpen ? 'বন্ধ করুন' : 'খুলুন';
+      }
+    }
+
+    function syncHeaderNoticeAndAd() {
+      document.getElementById('headerTitle').textContent = appState.headerTitle || 'পিওএম-পূর্ব বিভাগ';
+      document.getElementById('headerSubtitle').textContent = appState.headerSubtitle || 'ডেমরা, ঢাকা • জরুরি ও দাপ্তরিক যোগাযোগ ডিরেক্টরি';
+      document.getElementById('totalCountBadge').textContent = `মোট সদস্য: ${toBengaliDigits(appState.members.length)} জন`;
+      document.getElementById('totalDriverBadge').textContent = `ড্রাইভার: ${toBengaliDigits(appState.drivers.length)} জন`;
+      document.getElementById('noticeMarqueeText').textContent = appState.noticeText || 'পিওএম-পূর্ব বিভাগ (ডেমরা, ঢাকা) ডিরেক্টরিতে স্বাগতম।';
+
+      const ad = appState.adSettings || {};
+      const link1 = (ad.smartlink1 && ad.smartlink1.trim()) ? ad.smartlink1.trim() : SMARTLINK_1;
+      const link2 = (ad.smartlink2 && ad.smartlink2.trim()) ? ad.smartlink2.trim() : SMARTLINK_2;
+      const link3 = (ad.smartlink3 && ad.smartlink3.trim()) ? ad.smartlink3.trim() : SMARTLINK_3;
+      const primaryScript = (ad.primaryScriptSrc && ad.primaryScriptSrc.trim()) ? ad.primaryScriptSrc.trim() : DEFAULT_PRIMARY_SCRIPT;
+
+      const section = document.getElementById('adBannerSection');
+      const extraSection = document.getElementById('extraAdUnitsSection');
+
+      if (ad.enabled === false) {
+        if (section) section.classList.add('hidden');
+        if (extraSection) extraSection.classList.add('hidden');
+      } else {
+        if (section) section.classList.remove('hidden');
+        if (extraSection) extraSection.classList.remove('hidden');
+
+        document.getElementById('adBannerTitle').textContent = ad.title || 'দৈনন্দিন কাজের স্মার্ট লিংক ও বিশেষ অফার';
+        document.getElementById('adBannerDesc').textContent = ad.description || 'নিচের যেকোনো স্মার্ট লিংকে ক্লিক করে নতুন পেজ খুলুন';
+
+        const a1 = document.getElementById('smartlink1Anchor');
+        const a2 = document.getElementById('smartlink2Anchor');
+        const a3 = document.getElementById('smartlink3Anchor');
+        if (a1) a1.href = link1;
+        if (a2) a2.href = link2;
+        if (a3) a3.href = link3;
+
+        document.getElementById('smartlink1Label').textContent = ad.smartlink1Label || '⚡ স্মার্ট লিংক ১ (Auctionr)';
+        document.getElementById('smartlink2Label').textContent = ad.smartlink2Label || '✨ স্মার্ট লিংক ২ (Asiafilm)';
+        const l3 = document.getElementById('smartlink3Label');
+        if (l3) l3.textContent = ad.smartlink3Label || '🚀 স্মার্ট লিংক ৩ (ARWF)';
+      }
+
+      const b1 = document.getElementById('bottomSmartlink1');
+      const b2 = document.getElementById('bottomSmartlink2');
+      const b3 = document.getElementById('bottomSmartlink3');
+      if (b1) b1.href = link1;
+      if (b2) b2.href = link2;
+      if (b3) b3.href = link3;
+
+      const statusEl = document.getElementById('adScriptStatusLabel');
+      const urlDisp = document.getElementById('adScriptUrlDisplay');
+      const clickDisp = document.getElementById('adClickCounter');
+
+      if (statusEl) {
+        statusEl.textContent = ad.scriptEnabled !== false ? 'Adsterra স্ক্রিপ্ট সক্রিয়' : 'Adsterra স্ক্রিপ্ট বন্ধ';
+      }
+      if (urlDisp) {
+        urlDisp.textContent = primaryScript;
+      }
+      if (clickDisp) {
+        clickDisp.textContent = `ক্লিক: ${toBengaliDigits(ad.clicksCount || 0)}`;
+      }
+
+      const banners = ad.banners || DEFAULT_BANNERS;
+      const k320 = document.getElementById('banner320x50KeyLabel');
+      const k300 = document.getElementById('banner300x250KeyLabel');
+      const k160 = document.getElementById('banner160x600KeyLabel');
+      if (k320) k320.textContent = `${(banners.banner320x50.key || '').slice(0, 8)}...`;
+      if (k300) k300.textContent = `${(banners.banner300x250.key || '').slice(0, 8)}...`;
+      if (k160) k160.textContent = `${(banners.banner160x600.key || '').slice(0, 8)}...`;
+
+      syncSkyscraperState();
+    }
+
+    function trackSmartlinkClick(sourceLabel) {
+      if (!appState.adSettings) appState.adSettings = {};
+      appState.adSettings.clicksCount = Number(appState.adSettings.clicksCount || 0) + 1;
+      saveAppState();
+      syncHeaderNoticeAndAd();
+      showToast(`${sourceLabel} খোলা হচ্ছে`);
+    }
+
+    /* =========================================================================
+       CLOCK, TOAST & CUSTOM DIALOG HELPERS
+       ========================================================================= */
+
+    function updateClockAndDate() {
+      const now = new Date();
+      const dayName = BN_WEEKDAYS[now.getDay()];
+      const dayNum = toBengaliDigits(String(now.getDate()).padStart(2, '0'));
+      const monthName = BN_MONTHS[now.getMonth()];
+      const yearNum = toBengaliDigits(String(now.getFullYear()));
+
+      const dateEl = document.getElementById('liveBanglaDate');
+      const clockEl = document.getElementById('liveBanglaClock');
+
+      if (dateEl) {
+        dateEl.textContent = `${dayName}, ${dayNum} ${monthName} ${yearNum}`;
+      }
+
+      if (clockEl) {
+        const hours24 = now.getHours();
+        const period = hours24 < 12 ? 'পূর্বাহ্ন' : hours24 < 18 ? 'অপরাহ্ন' : 'সন্ধ্যা';
+        const h12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+        const hh = toBengaliDigits(String(h12).padStart(2, '0'));
+        const mm = toBengaliDigits(String(now.getMinutes()).padStart(2, '0'));
+        const ss = toBengaliDigits(String(now.getSeconds()).padStart(2, '0'));
+        clockEl.textContent = `${period} ${hh}:${mm}:${ss}`;
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const box = document.getElementById('toastMessage');
+      const text = document.getElementById('toastText');
+      if (!banner || !box || !text) return;
+
+      text.textContent = message;
+      box.className = `text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl border flex items-center gap-2 ${
+        type === 'error' ? 'bg-rose-700 border-rose-400/30' : 'bg-slate-900 border-white/15'
+      }`;
+
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add('hidden'), 2400);
+    }
+
+    function copyTextToClipboard(text, label = 'তথ্য') {
+      const val = String(text ?? '');
+      if (!val) {
+        showToast('কপি করার মতো তথ্য নেই', 'error');
+        return;
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val).then(() => {
+          showToast(`${label} কপি হয়েছে (${toBengaliDigits(val)})`);
+        }).catch(() => fallbackCopy(val, label));
+      } else {
+        fallbackCopy(val, label);
+      }
+    }
+
+    function fallbackCopy(val, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label} কপি হয়েছে`);
+      } catch (e) {
+        showToast('কপি করা সম্ভব হয়নি', 'error');
+      }
+    }
+
+    function openCustomDialog({ title, message, confirmText = 'ঠিক আছে', cancelText = 'বাতিল', danger = false, onConfirm = null }) {
+      const modal = document.getElementById('customDialogModal');
+      const titleEl = document.getElementById('dialogTitle');
+      const msgEl = document.getElementById('dialogMessage');
+      const actionsEl = document.getElementById('dialogActions');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      actionsEl.innerHTML = '';
+
+      if (cancelText) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs';
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => modal.classList.add('hidden');
+        actionsEl.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = `px-4 py-2 rounded-xl text-white font-bold text-xs shadow ${
+        danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-police-900 hover:bg-police-800'
+      }`;
+      okBtn.textContent = confirmText;
+      okBtn.onclick = () => {
+        modal.classList.add('hidden');
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      actionsEl.appendChild(okBtn);
+
+      modal.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       SEARCH, NAVIGATION & VIEW RENDERERS
+       ========================================================================= */
+
+    function handleGlobalSearch(rawQuery) {
+      activeSearchQuery = rawQuery;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (rawQuery.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCurrentView();
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      input.value = '';
+      activeSearchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCurrentView();
+    }
+
+    function matchesSearch(member, query) {
+      const q = normalizeSearchText(query);
+      if (!q) return true;
+      const haystack = [
+        member.name,
+        member.rank,
+        member.company,
+        `${member.company} কোম্পানী`,
+        member.brush,
+        member.bp,
+        member.mobile,
+        member.blood,
+        member.home
+      ].map(normalizeSearchText).join(' ');
+      return haystack.includes(q);
+    }
+
+    function matchesDriverSearch(driver, query) {
+      const q = normalizeSearchText(query);
+      if (!q) return true;
+      const haystack = [
+        driver.code,
+        driver.type,
+        driver.name,
+        driver.role,
+        driver.vehicleNo,
+        driver.mobile,
+        driver.blood,
+        driver.shift
+      ].map(normalizeSearchText).join(' ');
+      return haystack.includes(q);
+    }
+
+    function navigateTo(route, params = {}) {
+      currentRoute = route;
+      routeParams = params || {};
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      syncHeaderNoticeAndAd();
+      const main = document.getElementById('mainContent');
+      const countBadge = document.getElementById('searchResultCount');
+
+      if (activeSearchQuery.trim().length > 0) {
+        const matchedMembers = appState.members.filter((m) => matchesSearch(m, activeSearchQuery));
+        const matchedDrivers = appState.drivers.filter((d) => matchesDriverSearch(d, activeSearchQuery));
+        countBadge.textContent = `পাওয়া গেছে: ${toBengaliDigits(matchedMembers.length + matchedDrivers.length)}টি`;
+        renderSearchResultsView(main, matchedMembers, matchedDrivers);
+        return;
+      } else {
+        countBadge.textContent = '';
+      }
+
+      switch (currentRoute) {
+        case 'senior_inspector':
+          renderRankGroupView(main, 'ঊর্ধ্বতন ও ইন্সপেক্টর', ['ঊর্ধ্বতন', 'ইন্সপেক্টর'], '🎖️');
+          break;
+        case 'si':
+          renderRankGroupView(main, 'এসআই (SI)', ['এসআই'], '⭐');
+          break;
+        case 'asi':
+          renderRankGroupView(main, 'এএসআই (ASI)', ['এএসআই'], '🔰');
+          break;
+        case 'naik':
+          renderRankGroupView(main, 'নায়েক', ['নায়েক'], '🛡️');
+          break;
+        case 'constable':
+          renderConstableSubfoldersView(main, routeParams.company || null);
+          break;
+        case 'company':
+          renderCompanyDirectoryView(main, routeParams.company || 'সব', routeParams.rank || 'সব');
+          break;
+        case 'drivers':
+          renderDriversView(main);
+          break;
+        case 'blood':
+          renderBloodGroupView(main, routeParams.blood || 'ALL');
+          break;
+        case 'standby':
+          renderStandbyGeneratorView(main);
+          break;
+        case 'paste_import':
+          renderPasteImportView(main);
+          break;
+        case 'add_member':
+          renderQuickAddView(main);
+          break;
+        case 'guide':
+          renderGuideView(main);
+          break;
+        case 'home':
+        default:
+          renderHomeDashboard(main);
+          break;
+      }
+    }
+
+    function buildSubHeader(title, subtitle, backRoute = 'home', backParams = {}) {
+      return `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onclick='navigateTo("${backRoute}", ${JSON.stringify(backParams)})'
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs shrink-0 active:scale-95 transition"
+            >
+              ← ফিরে যান
+            </button>
+            <div class="min-w-0">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">${escapeHtml(title)}</h2>
+              <p class="text-xs text-slate-500 truncate">${escapeHtml(subtitle)}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="openMemberFormModal()"
+            class="px-3 py-2 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs shrink-0"
+          >
+            + যোগ
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMemberCard(member, options = {}) {
+      const { selectable = false, selected = false, onToggleSelect = null } = options;
+      const cleanPhone = toEnglishDigits(member.mobile || '').replace(/[^0-9+]/g, '');
+
+      return `
+        <div class="bg-white rounded-2xl p-3.5 border ${selected ? 'border-amber-500 ring-2 ring-amber-200' : 'border-slate-200/90'} shadow-sm space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              ${
+                selectable
+                  ? `<input type="checkbox" ${selected ? 'checked' : ''} onchange="${onToggleSelect}( '${member.id}' )" class="mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer" />`
+                  : `<div class="w-10 h-10 rounded-xl bg-police-50 border border-police-100 text-police-900 font-bold text-xs flex flex-col items-center justify-center shrink-0">
+                      <span>${escapeHtml(member.rank)}</span>
+                    </div>`
+              }
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(member.name)}</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-police-100 text-police-900">
+                    ${escapeHtml(member.company)} কোম্পানী
+                  </span>
+                  ${
+                    member.blood
+                      ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                          🩸 ${escapeHtml(member.blood)}
+                        </span>`
+                      : ''
+                  }
+                </div>
+                <div class="text-xs text-slate-600 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                  ${member.brush ? `<span>ব্রাশ: <strong class="text-slate-800">${escapeHtml(toBengaliDigits(member.brush))}</strong></span>` : ''}
+                  ${member.bp ? `<span>বিপি: <strong class="text-slate-800">${escapeHtml(toBengaliDigits(member.bp))}</strong></span>` : ''}
+                  <span>মোবাইল: <strong class="text-police-900">${escapeHtml(toBengaliDigits(member.mobile))}</strong></span>
+                </div>
+                ${member.home ? `<p class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeHtml(member.home)}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openMemberFormModal('${member.id}')" title="এডিট" class="p-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs">✏️</button>
+              <button type="button" onclick="confirmDeleteMember('${member.id}')" title="মুছুন" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs">🗑️</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+            <a
+              href="tel:${escapeHtml(cleanPhone)}"
+              class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+            >
+              <span>📞</span>
+              <span>কল দিন</span>
+            </a>
+            <button
+              type="button"
+              onclick="copyTextToClipboard('${escapeHtml(member.mobile)}', '${escapeHtml(member.name)} (মোবাইল)')"
+              class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+            >
+              <span>📋</span>
+              <span>নম্বর কপি</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDriverCard(driver) {
+      const cleanPhone = toEnglishDigits(driver.mobile || '').replace(/[^0-9+]/g, '');
+      return `
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+              ${driver.type === 'অ্যাম্বুলেন্স' ? '🚑' : '🚔'}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(driver.name)}</h3>
+                ${driver.code ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">${escapeHtml(driver.code)}</span>` : ''}
+                ${driver.blood ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">🩸 ${escapeHtml(driver.blood)}</span>` : ''}
+              </div>
+              <p class="text-xs font-semibold text-emerald-800 mt-0.5">${escapeHtml(driver.role)}</p>
+              <div class="text-xs text-slate-600 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                ${driver.vehicleNo ? `<span>গাড়ি: <strong>${escapeHtml(toBengaliDigits(driver.vehicleNo))}</strong></span>` : ''}
+                <span>মোবাইল: <strong class="text-slate-900">${escapeHtml(toBengaliDigits(driver.mobile))}</strong></span>
+              </div>
+              ${driver.shift ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(driver.shift)}</p>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+            <a
+              href="tel:${escapeHtml(cleanPhone)}"
+              class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>📞</span>
+              <span>কল করুন</span>
+            </a>
+            <button
+              type="button"
+              onclick="copyTextToClipboard('${escapeHtml(driver.mobile)}', '${escapeHtml(driver.name)}')"
+              class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>📋</span>
+              <span>নম্বর কপি</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeDashboard(container) {
+      const toneMap = {
+        blue: 'from-blue-50 to-blue-100/60 border-blue-200/80 text-blue-950',
+        indigo: 'from-indigo-50 to-indigo-100/60 border-indigo-200/80 text-indigo-950',
+        cyan: 'from-cyan-50 to-cyan-100/60 border-cyan-200/80 text-cyan-950',
+        teal: 'from-teal-50 to-teal-100/60 border-teal-200/80 text-teal-950',
+        navy: 'from-slate-100 to-blue-100/70 border-slate-300/80 text-slate-950',
+        violet: 'from-violet-50 to-violet-100/60 border-violet-200/80 text-violet-950',
+        emerald: 'from-emerald-50 to-emerald-100/60 border-emerald-200/80 text-emerald-950',
+        rose: 'from-rose-50 to-rose-100/60 border-rose-200/80 text-rose-950',
+        amber: 'from-amber-50 to-amber-100/60 border-amber-200/80 text-amber-950',
+        sky: 'from-sky-50 to-sky-100/60 border-sky-200/80 text-sky-950',
+        green: 'from-green-50 to-green-100/60 border-green-200/80 text-green-950',
+        slate: 'from-slate-50 to-slate-100/80 border-slate-200/90 text-slate-900'
+      };
+
+      const tilesHtml = appState.folders.map((folder) => {
+        const cls = toneMap[folder.tone] || toneMap.blue;
+        return `
+          <button
+            type="button"
+            onclick="navigateTo('${folder.id}')"
+            class="folder-tile text-left rounded-2xl p-3.5 bg-gradient-to-br ${cls} border shadow-sm hover:shadow-md flex flex-col justify-between min-h-[108px]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-2xl leading-none">${folder.icon || '📁'}</span>
+              <span class="text-xs font-bold opacity-60">→</span>
+            </div>
+            <div class="mt-2.5">
+              <div class="font-bold text-xs sm:text-sm leading-snug">${escapeHtml(folder.title)}</div>
+              <div class="text-[11px] opacity-75 mt-0.5 truncate">${escapeHtml(folder.subtitle)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-1.5">
+            <span>📂</span>
+            <span>স্মার্ট ফোল্ডার সমূহ (১২টি বিভাগ)</span>
+          </h2>
+          <span class="text-xs text-slate-500 font-medium">ডেমরা, ঢাকা</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          ${tilesHtml}
+        </div>
+      `;
+    }
+
+    function renderSearchResultsView(container, members, drivers) {
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">সার্চ ফলাফল: "${escapeHtml(activeSearchQuery)}"</h2>
+            <p class="text-xs text-slate-500">সদস্য ${toBengaliDigits(members.length)} জন • ড্রাইভার ${toBengaliDigits(drivers.length)} জন</p>
+          </div>
+          <button type="button" onclick="clearGlobalSearch()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">ক্লিয়ার</button>
+        </div>
+        ${members.length ? `<div class="space-y-2.5">${members.map((m) => renderMemberCard(m)).join('')}</div>` : ''}
+        ${drivers.length ? `<div class="space-y-2.5 pt-2"><h3 class="text-xs font-bold text-emerald-800 px-1">🚑 ড্রাইভার ও অ্যাম্বুলেন্স</h3>${drivers.map((d) => renderDriverCard(d)).join('')}</div>` : ''}
+        ${
+          members.length === 0 && drivers.length === 0
+            ? `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
+                <div class="text-3xl">🔍</div>
+                <p class="font-bold text-slate-800 text-sm">কোনো তথ্য পাওয়া যায়নি</p>
+                <p class="text-xs text-slate-500">অন্য নাম, নম্বর, ব্রাশ নং, বিপি নং বা ব্লাড গ্রুপ দিয়ে চেষ্টা করুন।</p>
+              </div>`
+            : ''
+        }
+      `;
+    }
+
+    function renderRankGroupView(container, title, ranks, icon) {
+      const list = appState.members.filter((m) => ranks.includes(m.rank));
+      container.innerHTML = `
+        ${buildSubHeader(`${icon} ${title}`, `মোট সদস্য: ${toBengaliDigits(list.length)} জন`)}
+        <div class="space-y-2.5">
+          ${list.length ? list.map((m) => renderMemberCard(m)).join('') : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-500">এই পদবিতে কোনো সদস্য নেই।</div>`}
+        </div>
+      `;
+    }
+
+    function renderConstableSubfoldersView(container, selectedCompany) {
+      const companies = ['ক', 'খ', 'গ', 'ঘ', 'সদর'];
+      const constables = appState.members.filter((m) => m.rank === 'কনস্টেবল');
+
+      const subfolderButtons = companies.map((comp) => {
+        const count = constables.filter((m) => m.company === comp).length;
+        const active = selectedCompany === comp;
+        return `
+          <button
+            type="button"
+            onclick='navigateTo("constable", { company: "${active ? '' : comp}" })'
+            class="p-3 rounded-2xl border text-left transition ${
+              active ? 'bg-police-900 text-white border-police-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-police-400'
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-base">📁</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-police-950' : 'bg-slate-100 text-slate-700'}">${toBengaliDigits(count)}</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm mt-2">${comp === 'সদর' ? 'সদর ফোল্ডার' : `${comp} কোম্পানী`}</div>
+          </button>
+        `;
+      }).join('');
+
+      const filtered = selectedCompany ? constables.filter((m) => m.company === selectedCompany) : constables;
+
+      container.innerHTML = `
+        ${buildSubHeader('👮 কনস্টেবল ফোল্ডার', `কোম্পানী সাব-ফোল্ডার • মোট: ${toBengaliDigits(constables.length)} জন`)}
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">${subfolderButtons}</div>
+        <div class="space-y-2.5">
+          ${filtered.length ? filtered.map((m) => renderMemberCard(m)).join('') : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-500">এই সাব-ফোল্ডারে কোনো সদস্য নেই।</div>`}
+        </div>
+      `;
+    }
+
+    function renderCompanyDirectoryView(container, selectedCompany, selectedRank) {
+      const companies = ['সব', 'ক', 'খ', 'গ', 'ঘ', 'সদর'];
+      const ranks = ['সব', 'ঊর্ধ্বতন', 'ইন্সপেক্টর', 'এসআই', 'এএসআই', 'নায়েক', 'কনস্টেবল'];
+
+      const companyChips = companies.map((c) => `
+        <button
+          type="button"
+          onclick='navigateTo("company", { company: "${c}", rank: "${selectedRank}" })'
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+            selectedCompany === c ? 'bg-police-900 text-white shadow' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+          }"
+        >
+          ${c === 'সব' ? 'সব কোম্পানী' : c === 'সদর' ? 'সদর' : `${c} কোম্পানী`}
+        </button>
+      `).join('');
+
+      const rankChips = ranks.map((r) => `
+        <button
+          type="button"
+          onclick='navigateTo("company", { company: "${selectedCompany}", rank: "${r}" })'
+          class="px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ${
+            selectedRank === r ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }"
+        >
+          ${r === 'সব' ? 'সব পদবি' : r}
+        </button>
+      `).join('');
+
+      const filtered = appState.members.filter((m) => {
+        const compOk = selectedCompany === 'সব' || m.company === selectedCompany;
+        const rankOk = selectedRank === 'সব' || m.rank === selectedRank;
+        return compOk && rankOk;
+      });
+
+      container.innerHTML = `
+        ${buildSubHeader('🏢 কোম্পানী ভিত্তিক ডিরেক্টরি', `ফলাফল: ${toBengaliDigits(filtered.length)} জন`)}
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 space-y-2.5 shadow-sm">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">${companyChips}</div>
+          <div class="flex items-center gap-1.5 overflow-x-auto pt-1 border-t border-slate-100">${rankChips}</div>
+        </div>
+        <div class="space-y-2.5">
+          ${filtered.length ? filtered.map((m) => renderMemberCard(m)).join('') : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-500">নির্বাচিত ফিল্টারে কোনো সদস্য পাওয়া যায়নি।</div>`}
+        </div>
+      `;
+    }
+
+    function renderDriversView(container) {
+      container.innerHTML = `
+        ${buildSubHeader('🚑 ড্রাইভার ও অ্যাম্বুলেন্স', `মোট চালক/সেবা: ${toBengaliDigits(appState.drivers.length)} জন`)}
+        <div class="space-y-2.5">
+          ${appState.drivers.length ? appState.drivers.map((d) => renderDriverCard(d)).join('') : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-500">কোনো ড্রাইভার বা অ্যাম্বুলেন্স তথ্য নেই।</div>`}
+        </div>
+      `;
+    }
+
+    function renderBloodGroupView(container, selectedBlood) {
+      const groups = ['ALL', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+      const chips = groups.map((g) => {
+        const active = selectedBlood === g;
+        const count = g === 'ALL' ? appState.members.length : appState.members.filter((m) => m.blood === g).length;
+        return `
+          <button
+            type="button"
+            onclick='navigateTo("blood", { blood: "${g}" })'
+            class="px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between gap-1.5 ${
+              active ? 'bg-rose-600 text-white border-rose-600 shadow' : 'bg-white text-slate-800 border-rose-200/80 hover:bg-rose-50'
+            }"
+          >
+            <span>🩸 ${g === 'ALL' ? 'সব গ্রুপ' : g}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-800'}">${toBengaliDigits(count)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const donors = selectedBlood === 'ALL'
+        ? appState.members.filter((m) => !!m.blood)
+        : appState.members.filter((m) => m.blood === selectedBlood);
+
+      container.innerHTML = `
+        ${buildSubHeader('🩸 জরুরি ব্লাড গ্রুপ ব্যাংক', `রক্তদাতা পাওয়া গেছে: ${toBengaliDigits(donors.length)} জন`)}
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">${chips}</div>
+        <div class="space-y-2.5">
+          ${donors.length ? donors.map((m) => renderMemberCard(m)).join('') : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-500">এই ব্লাড গ্রুপের কোনো ডোনার নেই।</div>`}
+        </div>
+      `;
+    }
+
+    function renderStandbyGeneratorView(container) {
+      if (standbySelectedIds.size === 0 && appState.members.length > 0) {
+        appState.members.slice(0, 3).forEach((m) => standbySelectedIds.add(m.id));
+      }
+      const selectedMembers = appState.members.filter((m) => standbySelectedIds.has(m.id));
+      const listText = buildStandbyFormattedText(selectedMembers);
+
+      container.innerHTML = `
+        ${buildSubHeader('📋 স্ট্যান্ডবাই লিস্ট জেনারেটর', `নির্বাচিত: ${toBengaliDigits(selectedMembers.length)} জন`)}
+        <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-800">তৈরিকৃত স্ট্যান্ডবাই লিস্ট:</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="selectAllStandby(true)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">সব সিলেক্ট</button>
+              <button type="button" onclick="selectAllStandby(false)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">আনসিলেক্ট</button>
+            </div>
+          </div>
+          <textarea id="standbyOutputArea" rows="6" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed focus:outline-none">${escapeHtml(listText)}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyTextToClipboard(document.getElementById('standbyOutputArea').value, 'স্ট্যান্ডবাই লিস্ট')" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5">
+              <span>📋</span><span>লিস্ট কপি করুন</span>
+            </button>
+            <button type="button" onclick="shareStandbyText()" class="py-2.5 px-3 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5">
+              <span>📤</span><span>শেয়ার করুন</span>
+            </button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold text-slate-700 px-1">সদস্য নির্বাচন করুন:</h3>
+          ${appState.members.map((m) => renderMemberCard(m, {
+            selectable: true,
+            selected: standbySelectedIds.has(m.id),
+            onToggleSelect: 'toggleStandbyMember'
+          })).join('')}
+        </div>
+      `;
+    }
+
+    function buildStandbyFormattedText(members) {
+      const title = `${appState.headerTitle || 'পিওএম-পূর্ব বিভাগ'} — স্ট্যান্ডবাই লিস্ট`;
+      if (!members || members.length === 0) return `${title}\nকোনো সদস্য নির্বাচন করা হয়নি।`;
+      const lines = members.map((m, idx) => {
+        const serial = toBengaliDigits(idx + 1);
+        const brushPart = m.brush ? ` [ব্রাশ: ${toBengaliDigits(m.brush)}]` : '';
+        const compPart = m.company ? ` (${m.company} কোং)` : '';
+        return `${serial}. ${m.name} — ${m.rank}${compPart}${brushPart} | 📞 ${toBengaliDigits(m.mobile)}`;
+      });
+      return `${title}\nমোট: ${toBengaliDigits(members.length)} জন\n-------------------------\n${lines.join('\n')}`;
+    }
+
+    function toggleStandbyMember(id) {
+      if (standbySelectedIds.has(id)) standbySelectedIds.delete(id);
+      else standbySelectedIds.add(id);
+      renderCurrentView();
+    }
+
+    function selectAllStandby(selectAll) {
+      standbySelectedIds.clear();
+      if (selectAll) appState.members.forEach((m) => standbySelectedIds.add(m.id));
+      renderCurrentView();
+    }
+
+    function shareStandbyText() {
+      const text = document.getElementById('standbyOutputArea')?.value || '';
+      if (!text.trim()) return showToast('শেয়ার করার মতো লিস্ট নেই', 'error');
+      if (navigator.share) {
+        navigator.share({ title: 'পিওএম-পূর্ব বিভাগ স্ট্যান্ডবাই লিস্ট', text }).catch(() => {});
+      } else {
+        copyTextToClipboard(text, 'স্ট্যান্ডবাই লিস্ট');
+      }
+    }
+
+    function renderPasteImportView(container) {
+      const sampleText = `মোঃ কামাল উদ্দিন, কনস্টেবল, ক, ব্রাশ ১১৫, BP-9911223344, 01719988776, O+\nমোঃ ফারুক আহমেদ, এএসআই, খ, ব্রাশ ৩২, BP-8811223344, 01819988775, A+`;
+      container.innerHTML = `
+        ${buildSubHeader('📥 পেস্ট ইমপোর্ট (বাল্ক যুক্ত)', 'প্রতি লাইনে একজন সদস্যের তথ্য দিন')}
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl p-3 leading-relaxed">
+            প্রতি লাইনে কমা (,) দিয়ে <strong>নাম, পদবি, কোম্পানী, ব্রাশ নং, বিপি নং, মোবাইল, ব্লাড গ্রুপ</strong> লিখুন।
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-800">তথ্য পেস্ট করুন:</label>
+            <button type="button" onclick="document.getElementById('pasteImportInput').value = \`${sampleText}\`" class="text-xs font-bold text-police-700 underline">নমুনা বসান</button>
+          </div>
+          <textarea id="pasteImportInput" rows="6" placeholder="এখানে সদস্যদের তালিকা পেস্ট করুন..." class="w-full p-3 rounded-xl border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-police-600 focus:outline-none"></textarea>
+          <button type="button" onclick="processPasteImport()" class="w-full py-3 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs sm:text-sm shadow">
+            ✓ তালিকা যাচাই ও ইমপোর্ট করুন
+          </button>
+          <div id="pasteImportResult" class="text-xs font-semibold text-emerald-700"></div>
+        </div>
+      `;
+    }
+
+    function processPasteImport() {
+      const raw = document.getElementById('pasteImportInput')?.value || '';
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length === 0) return showToast('দয়া করে অন্তত একটি লাইন পেস্ট করুন', 'error');
+
+      let addedCount = 0;
+      const validRanks = ['ঊর্ধ্বতন', 'ইন্সপেক্টর', 'এসআই', 'এএসআই', 'নায়েক', 'কনস্টেবল'];
+      const validCompanies = ['ক', 'খ', 'গ', 'ঘ', 'সদর'];
+
+      lines.forEach((line) => {
+        const parts = line.split(/[,|]/).map((p) => p.trim()).filter(Boolean);
+        const phoneMatch = toEnglishDigits(line).match(/(?:\+?88)?01[3-9]\d{8}/);
+        const mobile = phoneMatch ? phoneMatch[0].replace(/^\+?88/, '') : '';
+        if (!mobile) return;
+
+        const name = parts[0] || 'নাম অজানা';
+        const rank = validRanks.find((r) => line.includes(r)) || 'কনস্টেবল';
+        const company = validCompanies.find((c) => parts.includes(c) || line.includes(`${c} কোম্পানী`)) || 'ক';
+        const brushMatch = toEnglishDigits(line).match(/(?:ব্রাশ|brush)[:\s-]*([a-z0-9]+)/i);
+        const bpMatch = toEnglishDigits(line).match(/(?:bp|বিপি)[:\s-]*([a-z0-9-]+)/i);
+        const bloodMatch = line.match(/\b(A\+|A-|B\+|B-|O\+|O-|AB\+|AB-)\b/i);
+
+        appState.members.unshift({
+          id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name,
+          rank,
+          company,
+          brush: brushMatch ? brushMatch[1] : '',
+          bp: bpMatch ? bpMatch[1] : '',
+          mobile,
+          blood: bloodMatch ? bloodMatch[1].toUpperCase() : 'O+',
+          home: 'পেস্ট ইমপোর্টের মাধ্যমে যুক্ত'
+        });
+        addedCount++;
+      });
+
+      if (addedCount > 0) {
+        saveAppState();
+        syncHeaderNoticeAndAd();
+        const resEl = document.getElementById('pasteImportResult');
+        if (resEl) resEl.textContent = `সফলভাবে ${toBengaliDigits(addedCount)} জন সদস্য যুক্ত হয়েছে!`;
+        showToast(`${toBengaliDigits(addedCount)} জন সদস্য যুক্ত হয়েছে`);
+      } else {
+        showToast('সঠিক মোবাইল নম্বরসহ লাইন পাওয়া যায়নি', 'error');
+      }
+    }
+
+    function renderQuickAddView(container) {
+      container.innerHTML = `
+        ${buildSubHeader('➕ নতুন সদস্য যোগ করুন', 'সরাসরি ডিরেক্টরিতে নতুন সদস্য যুক্ত করুন')}
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm text-center space-y-3">
+          <p class="text-xs sm:text-sm text-slate-600">নতুন সদস্যের নাম, পদবি, কোম্পানী, ব্রাশ নং, বিপি নং, মোবাইল ও ব্লাড গ্রুপ দিয়ে ফর্ম পূরণ করুন।</p>
+          <button type="button" onclick="openMemberFormModal()" class="px-5 py-3 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs sm:text-sm shadow">+ সদস্য ফর্ম খুলুন</button>
+        </div>
+      `;
+    }
+
+    function renderGuideView(container) {
+      container.innerHTML = `
+        ${buildSubHeader('📖 ব্যবহার নির্দেশিকা', 'পিওএম-পূর্ব বিভাগ মোবাইল ডিরেক্টরি সহায়িকা')}
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="p-3 rounded-xl bg-police-50 border border-police-100">
+            <h3 class="font-bold text-police-900 mb-1">১. স্মার্ট সার্চ ও কল/কপি</h3>
+            <p>বাংলা বা ইংরেজি অংকে নাম, ব্রাশ নং, বিপি নং, মোবাইল নম্বর বা ব্লাড গ্রুপ সার্চ করে সরাসরি কল বা কপি করতে পারবেন।</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <h3 class="font-bold text-amber-950 mb-1">২. স্ট্যান্ডবাই লিস্ট জেনারেটর</h3>
+            <p>সদস্য সিলেক্ট করে স্বয়ংক্রিয়ভাবে স্ট্যান্ডবাই তালিকা তৈরি করে কপি বা শেয়ার করুন।</p>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+            <h3 class="font-bold text-indigo-950 mb-1">৩. স্মার্ট লিংক, ব্যানার ও অ্যাড সেটিংস</h3>
+            <p><strong>⚙️ এডিট</strong> প্যানেল থেকে সব স্মার্ট লিংক, ব্যানার কী/স্ক্রিপ্ট, নোটিশ এবং সদস্য/ড্রাইভার ডেটা কাস্টমাইজ করা যাবে।</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MEMBER FORM & ADMIN MODAL LOGIC
+       ========================================================================= */
+
+    function openMemberFormModal(memberId = null) {
+      const modal = document.getElementById('memberFormModal');
+      const titleEl = document.getElementById('memberFormTitle');
+      if (memberId) {
+        const m = appState.members.find((item) => item.id === memberId);
+        if (!m) return;
+        titleEl.textContent = 'সদস্য তথ্য এডিট করুন';
+        document.getElementById('editMemberId').value = m.id;
+        document.getElementById('mfName').value = m.name || '';
+        document.getElementById('mfRank').value = m.rank || 'কনস্টেবল';
+        document.getElementById('mfCompany').value = m.company || 'ক';
+        document.getElementById('mfBrush').value = m.brush || '';
+        document.getElementById('mfBp').value = m.bp || '';
+        document.getElementById('mfMobile').value = m.mobile || '';
+        document.getElementById('mfBlood').value = m.blood || 'O+';
+        document.getElementById('mfHome').value = m.home || '';
+      } else {
+        titleEl.textContent = 'নতুন সদস্য যোগ করুন';
+        document.getElementById('editMemberId').value = '';
+        document.getElementById('memberForm').reset();
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeMemberFormModal() {
+      document.getElementById('memberFormModal').classList.add('hidden');
+    }
+
+    function saveMemberForm(event) {
+      event.preventDefault();
+      const id = document.getElementById('editMemberId').value.trim();
+      const name = document.getElementById('mfName').value.trim();
+      const rank = document.getElementById('mfRank').value;
+      const company = document.getElementById('mfCompany').value;
+      const brush = document.getElementById('mfBrush').value.trim();
+      const bp = document.getElementById('mfBp').value.trim();
+      const mobile = toEnglishDigits(document.getElementById('mfMobile').value.trim());
+      const blood = document.getElementById('mfBlood').value;
+      const home = document.getElementById('mfHome').value.trim();
+
+      if (!name || !mobile) return showToast('নাম ও মোবাইল নম্বর আবশ্যক', 'error');
+
+      if (id) {
+        const idx = appState.members.findIndex((m) => m.id === id);
+        if (idx !== -1) {
+          appState.members[idx] = { ...appState.members[idx], name, rank, company, brush, bp, mobile, blood, home };
+          showToast('সদস্য তথ্য আপডেট হয়েছে');
+        }
+      } else {
+        appState.members.unshift({ id: 'm-' + Date.now(), name, rank, company, brush, bp, mobile, blood, home });
+        showToast('নতুন সদস্য যুক্ত হয়েছে');
+      }
+
+      saveAppState();
+      closeMemberFormModal();
+      renderCurrentView();
+      if (!document.getElementById('adminModal').classList.contains('hidden')) renderAdminTabContent();
+    }
+
+    function confirmDeleteMember(memberId) {
+      const target = appState.members.find((m) => m.id === memberId);
+      if (!target) return;
+      openCustomDialog({
+        title: 'সদস্য মুছে ফেলবেন?',
+        message: `"${target.name}" (${target.rank}) এর তথ্য ডিরেক্টরি থেকে মুছে ফেলা হবে।`,
+        confirmText: 'মুছে ফেলুন',
+        cancelText: 'বাতিল',
+        danger: true,
+        onConfirm: () => {
+          appState.members = appState.members.filter((m) => m.id !== memberId);
+          standbySelectedIds.delete(memberId);
+          saveAppState();
+          showToast('সদস্য মুছে ফেলা হয়েছে');
+          renderCurrentView();
+          if (!document.getElementById('adminModal').classList.contains('hidden')) renderAdminTabContent();
+        }
+      });
+    }
+
+    function openAdminModal(initialTab = 'ad') {
+      activeAdminTab = initialTab;
+      document.getElementById('adminModal').classList.remove('hidden');
+      updateAdminTabButtons();
+      renderAdminTabContent();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      updateAdminTabButtons();
+      renderAdminTabContent();
+    }
+
+    function updateAdminTabButtons() {
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        const isCurrent = btn.id === `tab-${activeAdminTab}`;
+        btn.className = `admin-tab px-3.5 py-2 rounded-t-xl shrink-0 text-xs font-bold transition ${
+          isCurrent ? 'bg-white text-police-900 border-t border-x border-slate-200' : 'text-slate-600 hover:bg-white/60'
+        }`;
+      });
+    }
+
+    function renderAdminTabContent() {
+      const body = document.getElementById('adminModalBody');
+      if (!body) return;
+
+      if (activeAdminTab === 'ad') {
+        const ad = appState.adSettings || {};
+        const banners = ad.banners || DEFAULT_BANNERS;
+
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <strong>Adsterra স্মার্ট লিংক, ব্যানার ও স্ক্রিপ্ট সেটিংস</strong>
+                <p class="text-[11px] text-indigo-800 mt-0.5">মোট ক্লিক: ${toBengaliDigits(ad.clicksCount || 0)}</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer">
+                  <input id="adEnabledInput" type="checkbox" ${ad.enabled !== false ? 'checked' : ''} class="w-4 h-4 accent-indigo-600" />
+                  <span>ব্যানার সক্রিয়</span>
+                </label>
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer">
+                  <input id="adScriptEnabledInput" type="checkbox" ${ad.scriptEnabled !== false ? 'checked' : ''} class="w-4 h-4 accent-indigo-600" />
+                  <span>স্ক্রিপ্ট সক্রিয়</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">প্রাইমারি Script SRC URL</label>
+                <input id="adPrimaryScriptInput" type="url" value="${escapeHtml(ad.primaryScriptSrc || DEFAULT_PRIMARY_SCRIPT)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">সেকেন্ডারি Script SRC URL</label>
+                <input id="adSecondaryScriptInput" type="url" value="${escapeHtml(ad.secondaryScriptSrc || DEFAULT_SECONDARY_SCRIPT)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ১ URL</label>
+                <input id="adLink1Input" type="url" value="${escapeHtml(ad.smartlink1 || SMARTLINK_1)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ১ লেবেল</label>
+                <input id="adLink1LabelInput" type="text" value="${escapeHtml(ad.smartlink1Label || '⚡ স্মার্ট লিংক ১ (Auctionr)')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ২ URL</label>
+                <input id="adLink2Input" type="url" value="${escapeHtml(ad.smartlink2 || SMARTLINK_2)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ২ লেবেল</label>
+                <input id="adLink2LabelInput" type="text" value="${escapeHtml(ad.smartlink2Label || '✨ স্মার্ট লিংক ২ (Asiafilm)')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ৩ URL</label>
+                <input id="adLink3Input" type="url" value="${escapeHtml(ad.smartlink3 || SMARTLINK_3)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">স্মার্ট লিংক ৩ লেবেল</label>
+                <input id="adLink3LabelInput" type="text" value="${escapeHtml(ad.smartlink3Label || '🚀 স্মার্ট লিংক ৩ (ARWF)')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="text-xs font-bold text-slate-800">আইসোলেটেড ব্যানার ইউনিট (Key ও Script SRC)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">৩২০×৫০ Banner Key</label>
+                  <input id="b320KeyInput" type="text" value="${escapeHtml(banners.banner320x50.key)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">৩২০×৫০ Banner SRC</label>
+                  <input id="b320SrcInput" type="url" value="${escapeHtml(banners.banner320x50.src)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">৩০০×২৫০ Banner Key</label>
+                  <input id="b300KeyInput" type="text" value="${escapeHtml(banners.banner300x250.key)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">৩০০×২৫০ Banner SRC</label>
+                  <input id="b300SrcInput" type="url" value="${escapeHtml(banners.banner300x250.src)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">১৬০×৬০০ Banner Key</label>
+                  <input id="b160KeyInput" type="text" value="${escapeHtml(banners.banner160x600.key)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">১৬০×৬০০ Banner SRC</label>
+                  <input id="b160SrcInput" type="url" value="${escapeHtml(banners.banner160x600.src)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ব্যানার শিরোনাম</label>
+              <input id="adTitleInput" type="text" value="${escapeHtml(ad.title || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ব্যানার বিবরণ</label>
+              <input id="adDescInput" type="text" value="${escapeHtml(ad.description || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            </div>
+
+            <button type="button" onclick="saveAdSettingsFromModal()" class="w-full py-3 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs sm:text-sm shadow">
+              ✓ স্মার্ট লিংক, ব্যানার ও স্ক্রিপ্ট সেটিংস সেভ করুন
+            </button>
+          </div>
+        `;
+      } else if (activeAdminTab === 'notice') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">হেডার শিরোনাম</label>
+              <input id="adminHeaderTitle" type="text" value="${escapeHtml(appState.headerTitle)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">হেডার সাব-টাইটেল</label>
+              <input id="adminHeaderSub" type="text" value="${escapeHtml(appState.headerSubtitle)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">চলমান নোটিশ বার</label>
+              <textarea id="adminNoticeText" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs leading-relaxed">${escapeHtml(appState.noticeText)}</textarea>
+            </div>
+            <button type="button" onclick="saveNoticeHeaderFromModal()" class="w-full py-3 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs sm:text-sm shadow">
+              ✓ হেডার ও নোটিশ সেভ করুন
+            </button>
+          </div>
+        `;
+      } else if (activeAdminTab === 'members') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">মোট সদস্য: ${toBengaliDigits(appState.members.length)} জন</span>
+              <button type="button" onclick="openMemberFormModal()" class="px-3.5 py-2 rounded-xl bg-police-900 text-white font-bold text-xs">+ নতুন সদস্য</button>
+            </div>
+            <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+              ${appState.members.map((m) => `
+                <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(m.name)} (${escapeHtml(m.rank)} • ${escapeHtml(m.company)})</div>
+                    <div class="text-[11px] text-slate-600">📞 ${escapeHtml(toBengaliDigits(m.mobile))}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openMemberFormModal('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">এডিট</button>
+                    <button type="button" onclick="confirmDeleteMember('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs">ডিলিট</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeAdminTab === 'drivers') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+              <div class="text-xs font-bold text-emerald-950">নতুন ড্রাইভার বা অ্যাম্বুলেন্স যুক্ত করুন</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="drvName" type="text" placeholder="চালকের নাম *" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                <input id="drvRole" type="text" placeholder="পদবি / সেবা" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                <input id="drvVehicle" type="text" placeholder="গাড়ির নম্বর" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+                <input id="drvMobile" type="tel" placeholder="মোবাইল নম্বর *" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+              </div>
+              <button type="button" onclick="addDriverFromAdmin()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">+ ড্রাইভার যুক্ত করুন</button>
+            </div>
+            <div class="space-y-2 max-h-[45vh] overflow-y-auto">
+              ${appState.drivers.map((d) => `
+                <div class="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(d.name)} — ${escapeHtml(d.role)}</div>
+                    <div class="text-[11px] text-slate-600">📞 ${escapeHtml(toBengaliDigits(d.mobile))}</div>
+                  </div>
+                  <button type="button" onclick="deleteDriverFromAdmin('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs shrink-0">ডিলিট</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeAdminTab === 'folders') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-slate-800">হোম স্ক্রিন ফোল্ডারের নাম কাস্টমাইজ করুন</div>
+            <div class="space-y-2 max-h-[46vh] overflow-y-auto pr-1">
+              ${appState.folders.map((f, idx) => `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-2">
+                  <span class="text-lg">${f.icon}</span>
+                  <input type="text" id="folderTitle_${idx}" value="${escapeHtml(f.title)}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" onclick="saveFolderTitlesFromAdmin()" class="w-full py-2.5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-bold text-xs shadow">✓ ফোল্ডারের নাম সেভ করুন</button>
+            <div class="pt-3 border-t border-slate-200">
+              <button type="button" onclick="resetAllDefaultData()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">⚠️ ডিফল্ট ডেটা রিসেট করুন</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function saveAdSettingsFromModal() {
+      const enabled = document.getElementById('adEnabledInput')?.checked ?? true;
+      const scriptEnabled = document.getElementById('adScriptEnabledInput')?.checked ?? true;
+      const primaryScriptSrc = (document.getElementById('adPrimaryScriptInput')?.value || '').trim() || DEFAULT_PRIMARY_SCRIPT;
+      const secondaryScriptSrc = (document.getElementById('adSecondaryScriptInput')?.value || '').trim() || DEFAULT_SECONDARY_SCRIPT;
+      const smartlink1 = (document.getElementById('adLink1Input')?.value || '').trim() || SMARTLINK_1;
+      const smartlink1Label = (document.getElementById('adLink1LabelInput')?.value || '').trim() || '⚡ স্মার্ট লিংক ১ (Auctionr)';
+      const smartlink2 = (document.getElementById('adLink2Input')?.value || '').trim() || SMARTLINK_2;
+      const smartlink2Label = (document.getElementById('adLink2LabelInput')?.value || '').trim() || '✨ স্মার্ট লিংক ২ (Asiafilm)';
+      const smartlink3 = (document.getElementById('adLink3Input')?.value || '').trim() || SMARTLINK_3;
+      const smartlink3Label = (document.getElementById('adLink3LabelInput')?.value || '').trim() || '🚀 স্মার্ট লিংক ৩ (ARWF)';
+      const title = (document.getElementById('adTitleInput')?.value || '').trim() || 'দৈনন্দিন কাজের স্মার্ট লিংক ও বিশেষ অফার';
+      const description = (document.getElementById('adDescInput')?.value || '').trim() || 'নিচের যেকোনো স্মার্ট লিংকে ক্লিক করে নতুন পেজ খুলুন';
+
+      const banners = {
+        banner320x50: {
+          key: (document.getElementById('b320KeyInput')?.value || '').trim() || DEFAULT_BANNERS.banner320x50.key,
+          src: (document.getElementById('b320SrcInput')?.value || '').trim() || DEFAULT_BANNERS.banner320x50.src,
+          width: 320,
+          height: 50
+        },
+        banner300x250: {
+          key: (document.getElementById('b300KeyInput')?.value || '').trim() || DEFAULT_BANNERS.banner300x250.key,
+          src: (document.getElementById('b300SrcInput')?.value || '').trim() || DEFAULT_BANNERS.banner300x250.src,
+          width: 300,
+          height: 250
+        },
+        banner160x600: {
+          key: (document.getElementById('b160KeyInput')?.value || '').trim() || DEFAULT_BANNERS.banner160x600.key,
+          src: (document.getElementById('b160SrcInput')?.value || '').trim() || DEFAULT_BANNERS.banner160x600.src,
+          width: 160,
+          height: 600
+        }
+      };
+
+      appState.adSettings = {
+        ...(appState.adSettings || {}),
+        enabled,
+        scriptEnabled,
+        primaryScriptSrc,
+        secondaryScriptSrc,
+        smartlink1,
+        smartlink1Label,
+        smartlink2,
+        smartlink2Label,
+        smartlink3,
+        smartlink3Label,
+        title,
+        description,
+        banners
+      };
+
+      const s1 = document.getElementById('adsterraPrimaryScript');
+      const s2 = document.getElementById('adsterraSecondaryScript');
+      if (s1 && scriptEnabled) s1.src = primaryScriptSrc;
+      if (s2 && scriptEnabled) s2.src = secondaryScriptSrc;
+
+      saveAppState();
+      syncHeaderNoticeAndAd();
+      initAllIsolatedBanners();
+      showToast('স্মার্ট লিংক, ব্যানার ও স্ক্রিপ্ট সেটিংস সেভ হয়েছে');
+    }
+
+    function saveNoticeHeaderFromModal() {
+      appState.headerTitle = (document.getElementById('adminHeaderTitle')?.value || '').trim() || 'পিওএম-পূর্ব বিভাগ';
+      appState.headerSubtitle = (document.getElementById('adminHeaderSub')?.value || '').trim() || 'ডেমরা, ঢাকা • জরুরি ও দাপ্তরিক যোগাযোগ ডিরেক্টরি';
+      const noticeText = (document.getElementById('adminNoticeText')?.value || '').trim();
+      if (noticeText) appState.noticeText = noticeText;
+      saveAppState();
+      syncHeaderNoticeAndAd();
+      showToast('হেডার ও নোটিশ সেভ হয়েছে');
+    }
+
+    function addDriverFromAdmin() {
+      const name = (document.getElementById('drvName')?.value || '').trim();
+      const role = (document.getElementById('drvRole')?.value || '').trim() || 'গাড়ি চালক';
+      const vehicleNo = (document.getElementById('drvVehicle')?.value || '').trim();
+      const mobile = toEnglishDigits((document.getElementById('drvMobile')?.value || '').trim());
+      if (!name || !mobile) return showToast('চালকের নাম ও মোবাইল নম্বর দিন', 'error');
+
+      const num = appState.drivers.length + 1;
+      appState.drivers.unshift({
+        id: 'sd-' + Date.now(),
+        code: `SD-${String(num).padStart(2, '0')}`,
+        type: role.includes('অ্যাম্বুলেন্স') ? 'অ্যাম্বুলেন্স' : 'ড্রাইভার',
+        name,
+        role,
+        vehicleNo,
+        mobile,
+        blood: 'O+',
+        shift: 'প্রস্তুত'
+      });
+      saveAppState();
+      renderAdminTabContent();
+      if (currentRoute === 'drivers') renderCurrentView();
+      showToast('নতুন ড্রাইভার যুক্ত হয়েছে');
+    }
+
+    function deleteDriverFromAdmin(driverId) {
+      appState.drivers = appState.drivers.filter((d) => d.id !== driverId);
+      saveAppState();
+      renderAdminTabContent();
+      if (currentRoute === 'drivers') renderCurrentView();
+      showToast('ড্রাইভার তথ্য মুছে ফেলা হয়েছে');
+    }
+
+    function saveFolderTitlesFromAdmin() {
+      appState.folders.forEach((folder, idx) => {
+        const input = document.getElementById(`folderTitle_${idx}`);
+        if (input && input.value.trim()) folder.title = input.value.trim();
+      });
+      saveAppState();
+      renderCurrentView();
+      showToast('ফোল্ডারের নাম আপডেট হয়েছে');
+    }
+
+    function resetAllDefaultData() {
+      openCustomDialog({
+        title: 'সব ডেটা রিসেট করবেন?',
+        message: 'আপনার এডিট করা সকল সদস্য, নোটিশ ও সেটিংস মুছে গিয়ে ডিফল্ট অবস্থায় ফিরে যাবে।',
+        confirmText: 'রিসেট করুন',
+        cancelText: 'বাতিল',
+        danger: true,
+        onConfirm: () => {
+          appState = createDefaultState();
+          standbySelectedIds.clear();
+          saveAppState();
+          syncHeaderNoticeAndAd();
+          initAllIsolatedBanners();
+          renderAdminTabContent();
+          renderCurrentView();
+          showToast('ডিফল্ট ডেটা রিসেট সম্পন্ন হয়েছে');
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateClockAndDate();
+      setInterval(updateClockAndDate, 1000);
+      syncHeaderNoticeAndAd();
+      initAllIsolatedBanners();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
